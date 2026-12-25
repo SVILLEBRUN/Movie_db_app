@@ -1,24 +1,12 @@
-# Docker Compose pour un environnement de développement uniquement pour movie-db-app
+# Docker Compose pour un environnement de développement
 services:
-    movie-db-vue:
-        container_name: movie-db-vue
-        build:
-            context: ./movie-db-vue
-            target: 'development-stage'
-        ports:
-            - "8080:8080"
-        restart: always
-        volumes:
-            - ./movie-db-vue:/app
-        command: /bin/sh -c "npm install && quasar dev"
     movie-db-core-api:
         container_name: movie-db-core-api
         build:
-            context: ./movie-db-core-api
+            context: .
             target: 'development-stage'
         ports:
             - "3000:3000"
         restart: always
         volumes:
-            - ./movie-db-core-api:/app
-
+            - .:/app

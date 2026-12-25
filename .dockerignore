@@ -1,0 +1,10 @@
+node_modules
+.env
+.git
+.gitignore
+.vscode
+.ruby-lsp
+.DS_Store
+docker-compose*.yml
+LICENSE
+router.rest

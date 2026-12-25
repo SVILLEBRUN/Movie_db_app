@@ -53,9 +53,9 @@ router.get('/load_movies_data_in_database', async(req, res) => {
 
 
 // Modification de donnée dans la base 
-// Crédits du film : https://api.themoviedb.org/3/movie/49538/credits?api_key=fde5eec290651347ef46855a96301aaa&language=fr-FR
-// Recherche d'un film : https://api.themoviedb.org/3/movie/49538?api_key=fde5eec290651347ef46855a96301aaa&language=fr-FR
-// Keywords : "https://api.themoviedb.org/3/movie/49538/keywords?api_key=fde5eec290651347ef46855a96301aaa&language=fr-FR"
+// Crédits du film : https://api.themoviedb.org/3/movie/49538/credits?api_key=<TMDB_API_KEY>&language=fr-FR
+// Recherche d'un film : https://api.themoviedb.org/3/movie/49538?api_key=<TMDB_API_KEY>&language=fr-FR
+// Keywords : "https://api.themoviedb.org/3/movie/49538/keywords?api_key=<TMDB_API_KEY>&language=fr-FR"
 
 
 /*
@@ -78,7 +78,7 @@ router.get('/fix_data_in_db', async(req, res) => {
 
 			if(movie.original_language == 'en') {
 				const movie_id = movie.id
-				const url = "https://api.themoviedb.org/3/movie/"+movie_id+"?api_key=fde5eec290651347ef46855a96301aaa"
+				const url = "https://api.themoviedb.org/3/movie/"+movie_id+"?api_key="+process.env.TMDB_API_KEY
 				const response = await fetch(url)
 				if (!response.ok) {
 					throw new Error('Network response was not ok: ' + response.statusText);
